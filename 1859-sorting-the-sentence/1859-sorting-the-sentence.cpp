@@ -1,33 +1,23 @@
 class Solution {
 public:
     string sortSentence(string s) {
-        vector<string>ans(10);
-        string temp="";
-        int idx=0;
-        int count=0;
-        while(idx<s.size()){
-            if(s[idx]==' '){
-            int pos=temp[temp.size()-1]-'0';
-            temp.pop_back();
-            ans[pos]=temp;
-            temp.clear();
-            count++;
-            }
-            else temp+=s[idx];
-            idx++;
+        
+        stringstream ss(s);
+        string x;
+        
+        unordered_map<int, string>mp;
+        while(ss >> x){
+            int r = x[x.size()-1] - '0';
+            // remove the digit from string
+            x.pop_back();
+            mp[r] = x;
         }
-        int pos=temp[temp.size()-1]-'0';
-            temp.pop_back();
-            ans[pos]=temp;
-            temp.clear();
-            count++;
-        for(int i=1;i<=count;i++){
-            temp+=ans[i];
-            temp+=' ';
+        
+        string ans = "";
+        for (int i=1; i<=mp.size(); i++){
+           ans += mp[i] + " ";
         }
-        temp.pop_back();
-
-        return temp;
+        ans.pop_back();
+        return ans;
     }
 };
-
