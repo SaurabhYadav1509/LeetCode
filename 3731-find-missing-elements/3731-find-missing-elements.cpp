@@ -1,19 +1,17 @@
 class Solution {
 public:
     vector<int> findMissingElements(vector<int>& nums) {
-        int n = nums.size();
-        vector<int>ans;
+        vector<int> ans;
 
-        unordered_set<int>st;
-        for (int i=0; i<n ; i++) st.insert(nums[i]);
-
-        sort(nums.begin(),nums.end());
-        int mini=nums[0];
-        int maxi=nums[n-1];
-
-        for (int i=mini;i<maxi;i++){
-            if(st.find(i) == st.end())
-            ans.push_back(i);
+        int mini = *min_element(nums.begin(), nums.end());
+        int maxi = *max_element(nums.begin(), nums.end());
+        
+        unordered_map<int, int>mp;
+        for (auto x : nums) mp[x]++;
+        
+        for (int i=mini+1; i<maxi; i++){
+            if (mp.find(i) != mp.end()) continue;
+            else ans.push_back(i);
         }
         return ans;
     }
