@@ -1,25 +1,24 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<int> arr;
+        
+        int first = -1;
+        int second = -1;
 
         for (auto ch : s){
-            if (isdigit(ch))
-            arr.push_back(ch-'0');
-        }
-        
-        int n = arr.size();
-        if (n == 0) return -1;
-        int first = *max_element(arr.begin(), arr.end());
-        int second = INT_MIN;
-        
-        for (int i=0; i<n; i++){
-            if (arr[i] == first) continue;
-            else{
-                if (arr[i] > second)
-                second = arr[i];
+            if (isdigit(ch)){
+                
+                int digit = ch-'0';
+                if (digit > first){
+                     second = first;                   
+                    first = digit;
+                }
+
+                else if (digit < first && digit > second){
+                    second = digit;
+                }
             }
         }
-        return second == INT_MIN ? -1 : second; 
+        return second;
     }
 };
